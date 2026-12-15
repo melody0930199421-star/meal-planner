@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f6ef" />
+    <meta
+      name="description"
+      content="輸入一週預算，輕鬆安排大學生也負擔得起的家常食譜。"
+    />
+    <title>一週好好吃 — 學生省錢食譜計畫</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232f684d'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-size='20' fill='white'%3E好%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="一週好好吃首頁">
+        <span class="brand-mark" aria-hidden="true">好</span>
+        <span>一週好好吃</span>
+      </a>
+      <span class="topbar-note"><span class="live-dot"></span> 給忙碌學生的省錢提案</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>?</span> YOUR WEEK, YOUR BUDGET</p>
+          <h1>好好吃飯，<br />也可以很<span class="highlight">省。</span></h1>
+          <p class="hero-description">
+            期中考再忙、月底再緊，也要把自己照顧好。<br class="desktop-break" />
+            告訴我們你的預算，這週吃什麼就交給我們。
+          </p>
+          <div class="hero-stats" aria-label="服務特色">
+            <span><b>7</b> 天菜單</span>
+            <span class="stat-divider"></span>
+            <span><b>1</b> 人份估算</span>
+            <span class="stat-divider"></span>
+            <span>學生友善 <b>NT$</b></span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-note"><span>本週靈感</span><strong>吃飽飽<br />有力氣！</strong><i>?</i></div>
+          <div class="art-bowl"><span class="bowl-rice">??</span><span class="bowl-egg">??</span><span class="bowl-greens">??</span></div>
+          <span class="art-sparkle sparkle-one">?</span>
+          <span class="art-sparkle sparkle-two">?</span>
+          <span class="art-label">簡單?好吃?不超支</span>
+        </div>
+      </section>
+
+      <section class="planner" aria-labelledby="planner-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LET'S MAKE A PLAN</p>
+            <h2 id="planner-title">這週的伙食費，抓多少？</h2>
+          </div>
+          <span class="step-badge"><span>01</span> 設定預算</span>
+        </div>
+
+        <div class="budget-card">
+          <div class="budget-controls">
+            <label class="budget-label" for="budget-input">一週食材預算 <span>?新台幣</span></label>
+            <div class="amount-field">
+              <span aria-hidden="true">NT$</span>
+              <input id="budget-input" type="number" min="350" max="10000" step="50" value="1000" inputmode="numeric" aria-describedby="budget-hint" />
+            </div>
+            <p id="budget-hint" class="field-hint">建議每週 NT$500 起，依超市與季節略有不同。</p>
+            <div class="budget-presets" aria-label="快速選擇預算">
+              <button type="button" class="preset" data-budget="700">精打細算 <b>$700</b></button>
+              <button type="button" class="preset" data-budget="1000">剛剛好 <b>$1,000</b></button>
+              <button type="button" class="preset" data-budget="1500">吃好一點 <b>$1,500</b></button>
+            </div>
+          </div>
+          <div class="budget-side">
+            <div class="budget-illustration" aria-hidden="true"><span>??</span></div>
+            <p>一人份?一週 7 餐</p>
+            <span>把預算花在好好吃飯</span>
+          </div>
+          <div class="range-wrap">
+            <input id="budget-range" type="range" min="350" max="3000" step="50" value="1000" aria-label="調整一週預算" />
+            <div class="range-labels"><span>NT$350</span><span>NT$3,000+</span></div>
+          </div>
+          <button type="button" id="generate-button" class="generate-button">
+            幫我安排這週菜單 <span aria-hidden="true">↗</span>
+          </button>
+          <p class="budget-disclaimer">食材價格為每餐估算，米、基本調味料視為家中常備。</p>
+        </div>
+      </section>
+
+      <section id="meal-section" class="meal-section" aria-labelledby="meal-title">
+        <div class="meal-heading">
+          <div>
+            <div class="heading-overline"><span class="step-badge"><span>02</span> 本週菜單</span><span class="updated-label" id="updated-label">依你的預算安排</span></div>
+            <h2 id="meal-title">吃得簡單，也吃得滿足。</h2>
+          </div>
+          <div class="meal-actions">
+            <button type="button" id="vegetarian-toggle" class="filter-button" aria-pressed="false"><span aria-hidden="true">??</span> 蔬食優先</button>
+            <button type="button" id="regenerate-button" class="text-button"><span aria-hidden="true">?</span> 換一份菜單</button>
+          </div>
+        </div>
+
+        <div class="summary-strip" aria-live="polite">
+          <div class="summary-total"><span>本週預估</span><strong id="total-cost">NT$0</strong></div>
+          <span class="summary-separator"></span>
+          <div class="summary-item"><span>預算還剩</span><strong id="remaining-cost">NT$0</strong></div>
+          <div class="summary-progress" aria-label="預算使用比例"><div id="budget-progress"></div></div>
+          <span id="budget-usage" class="usage-label">0% 預算使用</span>
+        </div>
+
+        <div id="budget-message" class="budget-message" role="status"></div>
+        <div id="meal-grid" class="meal-grid"></div>
+
+        <div class="shopping-card">
+          <div class="shopping-intro">
+            <span class="shopping-icon" aria-hidden="true">??</span>
+            <div><h3>一次買齊，省時也省錢</h3><p>把菜單整理成採買清單，去超市不再漏東漏西。</p></div>
+          </div>
+          <div class="shopping-actions">
+            <button type="button" id="shopping-toggle" class="shopping-button">查看採買清單 <span aria-hidden="true">↓</span></button>
+            <button type="button" id="print-button" class="print-button" aria-label="列印菜單">列印菜單</button>
+          </div>
+          <div id="shopping-list" class="shopping-list" hidden></div>
+        </div>
+      </section>
+      <p class="footer-note">每一餐，都是照顧自己的小事。<span>Made for student life ?</span></p>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
